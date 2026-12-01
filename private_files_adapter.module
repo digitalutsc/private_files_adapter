@@ -68,7 +68,7 @@ function private_files_adapter_file_access(EntityInterface $entity, string $oper
         return AccessResult::neutral();
       }
       $service_account = User::load($authed_userid);
-      if (isset($service_account)) {
+      if (isset($service_account) && $service_account->isActive()) {
         // Add check the account with access control with Group.
         $operation = "view";
 
