@@ -54,7 +54,7 @@ function private_files_adapter_file_access(EntityInterface $entity, string $oper
 
   $request = \Drupal::request();
 
-  if (strpos($request->server->get('HTTP_USER_AGENT'), "Cantaloupe") !== FALSE
+  if (strpos((string) $request->server->get('HTTP_USER_AGENT'), "Cantaloupe") !== FALSE
         && !empty($request->server->get('HTTP_AUTHORIZATION'))) {
 
     // Handles only download operation of private file or image.
