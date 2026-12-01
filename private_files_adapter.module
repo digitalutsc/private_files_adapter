@@ -46,6 +46,12 @@ function private_files_adapter_theme() {
  * Implements hook_ENTITY_TYPE_access().
  */
 function private_files_adapter_file_access(EntityInterface $entity, string $operation, AccountInterface $account): AccessResultInterface {
+  // Only reading the file (Cantaloupe downloads it), never changing or
+  // deleting it.
+  if ($operation !== 'download' && $operation !== 'view') {
+    return AccessResult::neutral();
+  }
+
   $request = \Drupal::request();
 
   if (strpos($request->server->get('HTTP_USER_AGENT'), "Cantaloupe") !== FALSE
