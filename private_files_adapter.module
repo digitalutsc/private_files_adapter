@@ -73,8 +73,15 @@ function private_files_adapter_file_access(EntityInterface $entity, string $oper
         $operation = "view";
 
         // Get media from file.
-        $media_id = array_keys(\Drupal::service('file.usage')->listUsage($entity)['file']['media'])[0];
+        $usage = \Drupal::service('file.usage')->listUsage($entity);
+        if (empty($usage['file']['media'])) {
+          return AccessResult::neutral();
+        }
+        $media_id = array_keys($usage['file']['media'])[0];
         $media = Media::load($media_id);
+        if (!$media) {
+          return AccessResult::neutral();
+        }
 
         /** @var \Drupal\group\Plugin\Group\Relation\GroupRelationTypeManagerInterface $plugin_manager */
         $plugin_manager = \Drupal::service('group_relation_type.manager');
